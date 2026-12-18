@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797578463603,
+      "tag": "0000_voidmarket_store_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797580191894,
+      "tag": "0001_product_files",
+      "breakpoints": true
+    }
+  ]
+}

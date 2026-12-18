@@ -1,0 +1,321 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-primary-glow: var(--primary-glow);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-gold: var(--gold);
+  --color-primary-deep: var(--primary-deep);
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.875rem;
+  --background: oklch(0.16 0.025 262);
+  --foreground: oklch(0.96 0.01 95);
+  --card: oklch(0.205 0.03 262);
+  --card-foreground: oklch(0.96 0.01 95);
+  --popover: oklch(0.205 0.03 262);
+  --popover-foreground: oklch(0.96 0.01 95);
+  --primary: oklch(0.64 0.25 300);
+  --primary-foreground: oklch(0.99 0.01 300);
+  --primary-glow: oklch(0.74 0.2 305);
+  --secondary: oklch(0.27 0.04 262);
+  --secondary-foreground: oklch(0.96 0.01 95);
+  --muted: oklch(0.245 0.03 262);
+  --muted-foreground: oklch(0.74 0.03 255);
+  --accent: oklch(0.5 0.22 285);
+  --accent-foreground: oklch(0.98 0.005 250);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.64 0.25 300);
+  --gold: oklch(0.82 0.16 85);
+  --primary-deep: oklch(0.4 0.2 300);
+  --whatsapp: oklch(0.72 0.18 150);
+  --whatsapp-foreground: oklch(0.17 0.04 150);
+  --chart-1: oklch(0.64 0.25 300);
+  --chart-2: oklch(0.5 0.22 285);
+  --chart-3: oklch(0.72 0.18 150);
+  --chart-4: oklch(0.7 0.17 330);
+  --chart-5: oklch(0.72 0.16 40);
+  --sidebar: oklch(0.205 0.03 262);
+  --sidebar-foreground: oklch(0.96 0.01 95);
+  --sidebar-primary: oklch(0.64 0.25 300);
+  --sidebar-primary-foreground: oklch(0.99 0.01 300);
+  --sidebar-accent: oklch(0.27 0.04 262);
+  --sidebar-accent-foreground: oklch(0.96 0.01 95);
+  --sidebar-border: oklch(1 0 0 / 11%);
+  --sidebar-ring: oklch(0.64 0.25 300);
+
+  --art-1: linear-gradient(135deg, oklch(0.62 0.17 45), oklch(0.38 0.12 25));
+  --art-2: linear-gradient(135deg, oklch(0.62 0.15 160), oklch(0.36 0.1 200));
+  --art-3: linear-gradient(135deg, oklch(0.6 0.19 340), oklch(0.36 0.14 300));
+  --art-4: linear-gradient(135deg, oklch(0.58 0.16 255), oklch(0.32 0.12 275));
+  --gradient-hero: radial-gradient(
+      60% 50% at 80% 0%,
+      color-mix(in oklab, var(--accent) 35%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      50% 45% at 10% 20%,
+      color-mix(in oklab, var(--primary) 16%, transparent),
+      transparent
+    );
+  --shadow-glow: 0 18px 50px -18px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* ---------- 3D look ---------- */
+@utility scene-3d {
+  perspective: 1000px;
+}
+
+@utility pop-3d {
+  transform: translateZ(28px);
+}
+
+@utility pop-3d-lg {
+  transform: translateZ(56px);
+}
+
+/* A button with a solid edge underneath that presses down. */
+@utility btn-3d {
+  box-shadow:
+    0 5px 0 var(--primary-deep),
+    var(--shadow-glow);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+  &:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--primary-deep);
+  }
+}
+
+/* A raised panel: lit top edge, deep shadow below. */
+@utility panel-3d {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 12%),
+    0 6px 0 oklch(0 0 0 / 35%),
+    0 24px 40px -18px oklch(0 0 0 / 70%);
+}
+
+.tilt-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+.tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    oklch(1 0 0 / 18%),
+    transparent 55%
+  );
+}
+
+.tilt-3d:hover .tilt-glare {
+  opacity: 1;
+}
+
+/* Perspective floor grid behind the hero. */
+.grid-floor {
+  position: absolute;
+  inset: auto -50% -30% -50%;
+  height: 75%;
+  transform: perspective(600px) rotateX(68deg);
+  transform-origin: center bottom;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary) 40%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to top, black, transparent 85%);
+  pointer-events: none;
+}
+
+.stage-3d {
+  transform-style: preserve-3d;
+}
+
+.float-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes stage-rock {
+  from {
+    transform: rotateX(8deg) rotateY(-22deg);
+  }
+  to {
+    transform: rotateX(-4deg) rotateY(22deg);
+  }
+}
+
+@keyframes float-bob {
+  from {
+    translate: 0 -8px;
+  }
+  to {
+    translate: 0 10px;
+  }
+}
+
+@keyframes sway-3d {
+  from {
+    transform: rotateX(5deg) rotateY(-9deg);
+  }
+  to {
+    transform: rotateX(-3deg) rotateY(9deg);
+  }
+}
+
+@keyframes rise-3d {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(28deg) translateY(48px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes coin-spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.coin-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-3d {
+    animation: stage-rock 7s ease-in-out infinite alternate;
+  }
+
+  .float-3d {
+    animation: float-bob 4s ease-in-out infinite alternate;
+    animation-delay: var(--float-delay, 0s);
+  }
+
+  .coin-3d {
+    animation: coin-spin 5s linear infinite;
+  }
+
+  /* No mouse to follow on touch screens: cards sway on their own. */
+  @media (hover: none) {
+    .tilt-3d {
+      animation: sway-3d 5s ease-in-out infinite alternate;
+      animation-delay: var(--sway-delay, 0s);
+    }
+  }
+
+  /* Blocks swing up into place as they scroll into view. */
+  @supports (animation-timeline: view()) {
+    .rise-3d {
+      animation: rise-3d linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
